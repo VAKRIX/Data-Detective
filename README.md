@@ -1,37 +1,101 @@
-
-
 # 🔎 Data Detective
 
 ### Your Personal Data Quality Platform
 
-Data Detective is a Python-based data quality platform built with Streamlit. It helps users inspect datasets, identify data quality issues, clean data, validate datasets, and generate useful reports.
+[![Tests](https://github.com/VAKRIX/Data-Detective/actions/workflows/tests.yml/badge.svg)](https://github.com/VAKRIX/Data-Detective/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Pandas](https://img.shields.io/badge/Pandas-Data%20Processing-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
+[![Pytest](https://img.shields.io/badge/Pytest-Testing-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org/)
+
+**Data Detective** is a Python-based data quality platform built with Streamlit. It helps users understand, inspect, clean, and validate datasets before using them for analysis.
+
+Instead of manually searching for data problems, Data Detective brings essential data quality operations together in one interactive application.
+
+---
+
+## 📌 Table of Contents
+
+- [Overview](#-overview)
+- [Features](#-features)
+- [Application Modules](#-application-modules)
+- [Technology Stack](#️-technology-stack)
+- [Project Structure](#-project-structure)
+- [Supported File Formats](#-supported-file-formats)
+- [Data Validation Rules](#-data-validation-rules)
+- [Installation](#️-installation)
+- [Running Tests](#-running-tests)
+- [Privacy & Security](#-privacy--security)
+- [Project Goal](#-project-goal)
+- [Author](#-author)
+
+---
+
+## 🎯 Overview
+
+Data quality is an essential step in every data analysis workflow.
+
+Data Detective provides an interactive environment to:
+
+- Explore dataset structure and statistical summaries.
+- Identify common data quality issues.
+- Apply cleaning operations.
+- Validate data using customizable rules.
+- Generate reports to review data quality results.
+
+**Data-Driven Decisions Start with Data Quality.**
+
+---
 
 ## 🚀 Features
 
-- **Data Overview & Profiling:** Explore dataset structure, data types, missing values, and statistical summaries.
-- **Issue Detection:** Detect missing values, duplicate records, inconsistent text, invalid emails, negative values, outliers, and suspicious data types.
-- **Data Cleaning:** Remove duplicates, handle missing values, standardize text, convert data types, fix dates, and handle outliers.
-- **Data Validation:** Validate datasets using customizable rules.
-- **Smart Recommendations:** Get suggestions based on detected data quality issues.
-- **Reports & Exports:** Review data quality results and export reports.
+| Feature                   | Description                                                                                                      |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Data Profiling**        | Explore columns, data types, missing values, and statistical summaries.                                          |
+| **Issue Detection**       | Identify duplicates, missing values, inconsistent text, invalid emails, negative values, and potential outliers. |
+| **Data Cleaning**         | Handle missing values, remove duplicates, standardize text, convert data types, fix dates, and manage outliers.  |
+| **Data Validation**       | Apply customizable validation rules to check data consistency.                                                   |
+| **Smart Recommendations** | Receive suggestions based on detected data quality issues.                                                       |
+| **Reports & Exports**     | Review data quality results and export reports to Excel.                                                         |
 
-## 🛠️ Technologies Used
+---
 
-| Technology | Purpose |
-|---|---|
-| Python | Core application logic |
-| Streamlit | Interactive web application |
-| Pandas | Data processing and analysis |
-| Plotly | Interactive visualizations |
-| Pandera | Data validation |
-| OpenPyXL | Excel file handling and export |
-| Requests | HTTP requests for feedback and bug reporting |
-| Pytest | Automated testing |
+## 🧩 Application Modules
+
+The application is organized into five main modules:
+
+1. **Data Overview** – Explore the dataset and understand its structure.
+2. **Issue Detection** – Identify potential data quality problems.
+3. **Data Cleaning** – Apply cleaning operations to improve dataset quality.
+4. **Validation** – Check datasets against defined validation rules.
+5. **Reports** – Review results and export reports.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology     | Purpose                                      |
+| -------------- | -------------------------------------------- |
+| Python         | Core application logic                       |
+| Streamlit      | Interactive web application                  |
+| Pandas         | Data processing and analysis                 |
+| Plotly Express | Interactive visualizations                   |
+| Pandera        | Data validation                              |
+| OpenPyXL       | Excel file handling and export               |
+| Requests       | HTTP requests for feedback and bug reporting |
+| Pytest         | Automated testing                            |
+
+---
 
 ## 📂 Project Structure
 
 ```text
 Data-Detective/
+│
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 │
 ├── app.py
 ├── requirements.txt
@@ -66,16 +130,49 @@ Data-Detective/
     └── style.py
 ```
 
-## ⚙️ Installation & Setup
+---
+
+## 📁 Supported File Formats
+
+Data Detective supports:
+
+- **CSV** (`.csv`)
+- **Excel** (`.xlsx`)
+
+### CSV Compatibility
+
+- UTF-8 BOM encoding support.
+- `cp1256` fallback for compatible Arabic-encoded CSV files.
+
+### Excel Compatibility
+
+- Excel workbooks can be loaded with their available sheets.
+
+---
+
+## ✅ Data Validation Rules
+
+Data Detective supports the following validation rules:
+
+| Rule               | Description                                                  |
+| ------------------ | ------------------------------------------------------------ |
+| **Required**       | Checks whether values are present.                           |
+| **Unique**         | Checks whether values are unique.                            |
+| **Numeric Range**  | Checks whether numeric values fall within a specified range. |
+| **Allowed Values** | Checks whether values belong to an accepted list.            |
+| **Email Format**   | Checks email formatting.                                     |
+| **Data Types**     | Checks whether values match expected data types.             |
+
+---
+
+## ⚙️ Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/VAKRIX/Data-Detective.git
 cd Data-Detective
 ```
-
-Replace `<YOUR_REPOSITORY_URL>` with your actual GitHub repository URL.
 
 ### 2. Create a virtual environment
 
@@ -115,48 +212,59 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The application will be available through the local URL displayed in your terminal.
+The application will open in your browser using the local URL displayed in the terminal.
 
-## 📊 Data Validation Rules
-
-Data Detective supports several validation rules:
-
-- **Required:** Checks whether values are present.
-- **Unique:** Checks whether values are unique.
-- **Numeric Range:** Checks whether numeric values fall within a specified range.
-- **Allowed Values:** Checks whether values belong to an accepted list.
-- **Email Format:** Checks email formatting.
-
-## 📁 Supported File Formats
-
-- CSV
-- Excel (`.xlsx`)
-
-CSV files are loaded with UTF-8 BOM support and a `cp1256` fallback for compatible Arabic-encoded files.
-
-Excel workbooks can be loaded with their available sheets.
+---
 
 ## 🧪 Running Tests
 
-The project includes automated tests using Pytest.
+The project includes automated tests written with Pytest.
 
 Run the test suite from the project root:
 
 ```bash
-pytest
+python -m pytest -v
 ```
+
+### Continuous Integration
+
+GitHub Actions automatically runs the test suite when code is pushed to the `main` branch or when a pull request targets `main`.
+
+The workflow configuration is located at:
+
+```text
+.github/workflows/tests.yml
+```
+
+You can check the latest test results through the [GitHub Actions page](https://github.com/VAKRIX/Data-Detective/actions).
+
+---
 
 ## 🔐 Privacy & Security
 
 - Keep API keys, credentials, and private configuration files out of source control.
-- Do not upload private datasets or sensitive information.
-- Add `.env` and `.streamlit/secrets.toml` to `.gitignore` when applicable.
+- Avoid uploading private or sensitive datasets.
+- Store secrets using Streamlit secrets or environment variables.
+- Keep `.env` and `.streamlit/secrets.toml` excluded from Git.
 
-## 👨‍💻 Project Goal
+---
 
-Data Detective aims to make data quality inspection and preparation easier through an interactive platform that combines profiling, issue detection, cleaning, validation, and reporting.
+## 🎯 Project Goal
+
+Data Detective aims to simplify data quality inspection and preparation by combining profiling, issue detection, cleaning, validation, and reporting in one interactive platform.
+
+The project emphasizes modular code organization and practical data preparation workflows.
+
+---
+
+## 👨‍💻 Author
+
+**Mohamed Ahmed Medany**
+
+Computer Science & AI Student | Aspiring Data Analyst
+
+[GitHub – VAKRIX](https://github.com/VAKRIX)
 
 ---
 
 **Data-Driven Decisions Start with Data Quality.**
-
