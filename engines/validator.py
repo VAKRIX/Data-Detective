@@ -120,15 +120,17 @@ def _validate_rule_with_pandera(df, rule):
 
     check = _build_rule_check(rule)
 
+
     schema = pa.DataFrameSchema(
         {
             column: pa.Column(
                 checks=pa.Check(check),
-                nullable=True
+                nullable=rule.get("type") != "Required"
             )
         },
         strict=False
     )
+
 
     try:
         schema.validate(df[[column]], lazy=True)
