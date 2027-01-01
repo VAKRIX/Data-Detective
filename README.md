@@ -8,6 +8,7 @@
 [![Pandas](https://img.shields.io/badge/Pandas-Data%20Processing-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
 [![Pytest](https://img.shields.io/badge/Pytest-Testing-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org/)
+[![License](https://img.shields.io/badge/License-Proprietary-red)](LICENSE)
 
 **Data Detective** is a Python-based data quality platform built with Streamlit. It helps users understand, inspect, clean, and validate datasets before using them for analysis.
 
@@ -18,6 +19,7 @@ Instead of manually searching for data problems, Data Detective brings essential
 ## 📌 Table of Contents
 
 - [Overview](#-overview)
+- [Screenshots](#-screenshots)
 - [Features](#-features)
 - [Application Modules](#-application-modules)
 - [Technology Stack](#️-technology-stack)
@@ -27,6 +29,7 @@ Instead of manually searching for data problems, Data Detective brings essential
 - [Installation](#️-installation)
 - [Running Tests](#-running-tests)
 - [Privacy & Security](#-privacy--security)
+- [License](#-license)
 - [Project Goal](#-project-goal)
 - [Author](#-author)
 
@@ -45,6 +48,22 @@ Data Detective provides an interactive environment to:
 - Generate reports to review data quality results.
 
 **Data-Driven Decisions Start with Data Quality.**
+
+---
+
+## 🖼️ Screenshots
+
+### Home
+
+![Data Detective Home](screenshots/home.png)
+
+### Data Overview
+
+![Data Overview](screenshots/overview.png)
+
+### Data Cleaning
+
+![Data Cleaning](screenshots/cleaning.png)
 
 ---
 
@@ -99,6 +118,13 @@ Data-Detective/
 │
 ├── app.py
 ├── requirements.txt
+├── LICENSE
+├── README.md
+│
+├── screenshots/
+│   ├── home.png
+│   ├── overview.png
+│   └── cleaning.png
 │
 ├── assets/
 │   ├── data_detective_icon.svg
@@ -246,6 +272,16 @@ You can check the latest test results through the [GitHub Actions page](https://
 - Avoid uploading private or sensitive datasets.
 - Store secrets using Streamlit secrets or environment variables.
 - Keep `.env` and `.streamlit/secrets.toml` excluded from Git.
+
+---
+
+## 📜 License
+
+This project is proprietary software. All rights are reserved by the copyright holder.
+
+Viewing this repository does not grant permission to use, copy, modify, distribute, or reproduce the software.
+
+See the [LICENSE](LICENSE) file for the full terms.
 
 ---
 
